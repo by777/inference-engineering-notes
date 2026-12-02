@@ -48,6 +48,9 @@ lesson-*/C3_trace
 *.so.*
 *.so.[0-9]*
 
+# ── ORT profile 产物（新生成的忽略；lesson-11 里两份 2026-08-03 的示例已跟踪，不受影响）──
+lesson-11-ORT-性能分析与调优/profile.json_*
+
 # ── 实验输出 / 日志 / 模型权重（可再生成，勿提交）──
 lesson-21-量化原理与误差分析/fsmn_out/
 lesson-26-onnxsim图化简/.venv/

@@ -10,9 +10,10 @@
 //   ./main verify            # 验证两种方式结果一致
 //
 // 为什么 IoBinding 快?
-//   Lesson 11 profile 显示: 一次推理 38us 里 ~11us 是搬运/分配开销 (29%)
-//   IoBinding 把"每次分配"变成"一次分配、反复使用"，消除这部分开销。
-//   对 CPU 小模型收益可能不大(本来就快)，对 GPU/大模型/流式推理收益显著。
+//   直觉: Lesson 11 的 profile 里，一次推理 ~38us 中约 11us 是算子之外的开销 (29%)，
+//         看起来像"每次分配/搬运"。IoBinding 把"每次分配"变成"一次分配、反复使用"。
+//   实测: 本模型（CPU、~5KB 张量）提升只有 0.1%~1.2%，因为那小 11us 主要是打点和调度，
+//         不是张量拷贝。IoBinding 的收益在 GPU / 大张量 / 需要 pinned memory 的场景。详见 Lesson 11 README。
 //
 // 核心 API:
 //   CreateIoBinding(session, &binding)     创建绑定对象
